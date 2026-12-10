@@ -3,6 +3,7 @@
 <!-- PROJECT SHIELDS -->
 <div align="center">
 
+[![Release][release-shield]][release-url]
 [![Platform][platform-shield]][platform-url]
 [![Swift][swift-shield]][swift-url]
 [![License: MIT][license-shield]][license-url]
@@ -26,7 +27,9 @@
     5-hour &amp; weekly limits · pace forecast · usage history · local token &amp; cost stats
     <br />
     <br />
-    <a href="#installation"><strong>Install »</strong></a>
+    <a href="https://github.com/dmitech-zc/Stats-Claude/releases/latest"><strong>Download »</strong></a>
+    ·
+    <a href="#installation">Install</a>
     ·
     <a href="https://github.com/dmitech-zc/Stats-Claude/issues/new?labels=bug">Report Bug</a>
     ·
@@ -143,17 +146,30 @@ It is a tiny native app — Swift, SwiftUI and AppKit, no Electron, no backgroun
 
 ### Prerequisites
 
-- macOS 13 Ventura or later
-- Xcode **Command Line Tools** (full Xcode is not required)
-  ```sh
-  xcode-select --install
-  ```
+- macOS 13 Ventura or later (Apple Silicon or Intel)
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and signed in with a Claude subscription
   ```sh
   claude auth login
   ```
 
 ### Installation
+
+#### Download (recommended)
+
+1. Download **`ClaudeUsageBar-<version>.zip`** from the [latest release](https://github.com/dmitech-zc/Stats-Claude/releases/latest) and unzip it.
+2. Move **Claude Usage Bar.app** to `~/Applications` or `/Applications`.
+3. Open it. The first time, right-click the app → **Open** (see the note below).
+4. Look for the gauge icon in the menu bar. Optionally enable **Settings → Launch at login**.
+
+> [!NOTE]
+> The app is ad-hoc signed and not notarized, so Gatekeeper warns on first launch. Right-click the app → **Open** once. If macOS still blocks it, run:
+> ```sh
+> xattr -dr com.apple.quarantine "/Applications/Claude Usage Bar.app"
+> ```
+
+#### Build from source
+
+Building requires the Xcode **Command Line Tools** (full Xcode is not required): `xcode-select --install`.
 
 1. Clone the repo
    ```sh
@@ -164,10 +180,6 @@ It is a tiny native app — Swift, SwiftUI and AppKit, no Electron, no backgroun
    ```sh
    ./build.sh install
    ```
-3. Look for the gauge icon in the menu bar. Optionally enable **Settings → Launch at login**.
-
-> [!NOTE]
-> The app is ad-hoc signed. If Gatekeeper complains, right-click the app in `~/Applications` → **Open** once.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -245,7 +257,8 @@ flowchart LR
 - [x] Usage history chart
 - [x] Local token and cost statistics
 - [x] English and Russian UI
-- [ ] Prebuilt notarized release (DMG)
+- [x] Prebuilt universal release (Apple Silicon + Intel)
+- [ ] Notarized DMG
 - [ ] Desktop widget (WidgetKit)
 - [ ] Configurable hotkey
 - [ ] More languages
@@ -288,6 +301,8 @@ Stats Claude is an independent project and is not affiliated with or endorsed by
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- MARKDOWN LINKS & IMAGES -->
+[release-shield]: https://img.shields.io/github/v/release/dmitech-zc/Stats-Claude?style=for-the-badge
+[release-url]: https://github.com/dmitech-zc/Stats-Claude/releases/latest
 [platform-shield]: https://img.shields.io/badge/macOS-13%2B-000000?style=for-the-badge&logo=apple&logoColor=white
 [platform-url]: https://www.apple.com/macos/
 [swift-shield]: https://img.shields.io/badge/Swift-6-F05138?style=for-the-badge&logo=swift&logoColor=white
